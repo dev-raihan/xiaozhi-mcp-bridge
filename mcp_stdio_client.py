@@ -65,9 +65,12 @@ while True:
     except json.JSONDecodeError:
         continue
     
+    
     # Skip non-MCP messages (like hello)
-    if msg.get("type") == "hello" or "method" not in msg:
+    payload = msg.get("payload", msg)
+    if msg.get("type") == "hello" or not isinstance(payload, dict) or "method" not in payload:
         continue
+
     
     response = handle_message(msg)
     print(json.dumps(response), flush=True)
